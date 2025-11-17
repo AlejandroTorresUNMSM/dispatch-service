@@ -34,7 +34,6 @@ public class RedisCache {
 
   public void cacheInRedis(String key, Dispatch dispatch) {
     String value = Json.encode(dispatch);
-    //redis.set(List.of(key, value));
     redis.setex(key, "20", value);
     Log.info("Dispatch cacheado en Redis desde BD");
   }

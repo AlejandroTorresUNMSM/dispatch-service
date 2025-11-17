@@ -39,7 +39,7 @@ public class OrderConsumer {
     }
 
     Dispatch dispatch = DispatchMapper.INSTANCE.orderRequestToDispatchPending(event);
-    dispatch.status = DispatchStatus.PENDING;
+    dispatch.status = DispatchStatus.DISPACHED;
     dispatch.createdAt = String.valueOf(LocalDateTime.now());
 
     Dispatch.persist(dispatch);
@@ -71,7 +71,6 @@ public class OrderConsumer {
     String key = "dispatch:" + dispatch.id;
     String value = Json.encode(dispatch);
 
-    //redis.set(List.of(key, value));
     redis.setex(key, "20", value);
     Log.infof("Despacho creado y cacheado en Redis con clave: %s", key);
   }
